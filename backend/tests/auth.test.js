@@ -1,3 +1,4 @@
+
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const db = require('./helpers/db');
@@ -206,4 +207,25 @@ it('does not log a password reset URL when email delivery fails', async () => {
   const resetUrl = sendReset.mock.calls[0][0].resetUrl;
   expect(log.mock.calls.flat().join(' ')).not.toContain(resetUrl);
   sendReset.mockRestore(); log.mockRestore();
+});
+
+
+describe('POST /api/auth/forgot-password expiry', () => {
+  it('sets reset links to expire in 15 minutes', async () => {
+    const emailService = require('../services/emailService');
+    const sendPasswordReset = jest.spyOn(emailService, 'sendPasswordReset').mockResolvedValue({ success: true });
+    await request(app).post('/api/auth/register').send(VALID);
+
+    const before = Date.now();
+    await request(app).post('/api/auth/forgot-password').send({ email: VALID.email });
+    const after = Date.now();
+
+    const User = require('../models/User');
+    const user = await User.findOne({ email: VALID.email }).select('+resetPasswordExpires');
+    const expiresAt = user.resetPasswordExpires.getTime();
+
+    expect(expiresAt).toBeGreaterThanOrEqual(before + 15 * 60 * 1000);
+    expect(expiresAt).toBeLessThanOrEqual(after + 15 * 60 * 1000);
+    sendPasswordReset.mockRestore();
+  });
 });
