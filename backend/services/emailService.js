@@ -102,7 +102,7 @@ async function sendPasswordReset({ to, username, resetUrl }) {
     </p>
     <p style="color:rgba(255,255,255,0.6);line-height:1.7;margin:0;">
       We received a request to reset your GameHub password.
-      Click below — this link expires in <strong style="color:#d4f53c;">1 hour</strong>.
+      Click below — this link expires in <strong style="color:#d4f53c;">15 minutes</strong>.
     </p>
     ${btn(resetUrl, 'Reset Password')}
     ${muted(`Or copy this link: <a href="${resetUrl}" style="color:#d4f53c;">${resetUrl}</a>`)}
