@@ -81,9 +81,6 @@ const ForgotPassword = () => {
             <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)', margin: 0 }}>
               {message}
             </p>
-            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', marginTop: 16, opacity: 0.7 }}>
-              (Dev mode: check your backend console for the reset link)
-            </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
